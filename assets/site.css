@@ -28,15 +28,19 @@ h1, h2, h3 { font-family: 'Bungee', 'Outfit', system-ui, sans-serif; font-weight
 .btn.alt:active { box-shadow: 0 2px 0 #CFCAE2; }
 
 /* hero */
-.hero { background: var(--sky); position: relative; overflow: hidden; }
-.hero::before { content: ''; position: absolute; left: 50%; top: 42%; width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.13) 0 9deg, transparent 9deg 22.5deg); pointer-events: none; animation: rays 60s linear infinite; }
-@keyframes rays { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+.hero { background: linear-gradient(180deg, #3B2A78 0%, #6A3FA6 38%, #B45EA8 68%, #F08B8B 88%, #FFB27A 100%); position: relative; overflow: hidden; }
+/* soft clouds drifting across the sunset, like the game's loading screen */
+.hero-clouds { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hero-clouds i { position: absolute; left: 0; border-radius: 999px; background: #fff; animation: hcloud linear infinite; will-change: transform; }
+.hero-clouds i::before, .hero-clouds i::after { content: ''; position: absolute; border-radius: 50%; background: inherit; }
+.hero-clouds i::before { left: 15%; top: -42%; width: 34%; height: 89%; } .hero-clouds i::after { left: 40%; top: -66%; width: 42%; height: 110%; }
+@keyframes hcloud { from { transform: translateX(-220px); } to { transform: translateX(calc(100vw + 40px)); } }
+@media (prefers-reduced-motion: reduce) { .hero-clouds i { animation: none; transform: translateX(30vw); } }
 .hero .wrap { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding-block: 34px 52px; }
-.hero .logo { width: min(520px, 92%); height: auto; filter: drop-shadow(0 10px 18px rgba(20,18,42,.18)); }
-.hero p.tag { margin: 0; max-width: 34ch; color: #fff; font-size: 21px; font-weight: 700; text-shadow: 0 2px 0 rgba(20,18,42,.15); }
+.hero .logo { width: min(360px, 78%); height: auto; filter: drop-shadow(0 10px 18px rgba(20,18,42,.18)); }
+.hero p.tag { margin: 0; max-width: 34ch; color: #fff; font-size: 21px; font-weight: 700; text-shadow: 0 2px 0 rgba(20,18,42,.3); }
 .hero .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 14px; }
-.hero small { color: #fff; opacity: .9; font-weight: 600; font-size: 14px; }
+.hero small { color: #4A2560; font-weight: 700; font-size: 14px; }
 
 /* sections */
 section.band { padding-block: 56px; }
